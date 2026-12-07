@@ -1,0 +1,2 @@
+exports.validate=(fields)=> (req,res,next)=>{for(const f of fields){if(req.body[f]==null||req.body[f]==='')return res.status(400).json({success:false,message:`${f} is required`})}next()};
+exports.validateDateDuration=(req,res,next)=>{if(req.body.date&&Number.isNaN(Date.parse(req.body.date)))return res.status(400).json({success:false,message:'Invalid date'});if(req.body.duration!=null&&Number(req.body.duration)<=0)return res.status(400).json({success:false,message:'Duration must be greater than zero'});next()};

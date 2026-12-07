@@ -1,0 +1,3 @@
+exports.daysRemaining=(date)=>Math.ceil((new Date(`${date}T00:00:00`) - new Date(new Date().toDateString()))/86400000);
+exports.weeklyProgress=(sessions,target=25)=>{const completed=(sessions||[]).filter(s=>s.completed).reduce((sum,s)=>sum+(Number(s.duration)||0),0);return {target:Number(target),completed,remaining:Math.max(0,Number(target)-completed),percentage:Math.min(100,Math.round(completed/Number(target)*100))}};
+exports.averageQuiz=(quizzes)=>{const done=(quizzes||[]).filter(q=>q.status==='Completed'&&Number(q.total)>0);if(!done.length)return 0;return Math.round(done.reduce((sum,q)=>sum+(Number(q.obtained||0)/Number(q.total)*100),0)/done.length)};
