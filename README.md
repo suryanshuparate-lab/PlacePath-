@@ -128,3 +128,18 @@ The API runs at http://localhost:5000.
 - Calendar export and push notifications
 - AI-based interview question recommendations
 - Resume PDF templates and ATS analysis
+
+## Render deployment
+
+PlacePath includes a root `package.json` and `render.yaml`, so Render can build and start the complete application from the repository root.
+
+When creating the service manually:
+
+1. Connect the GitHub repository.
+2. Select **Web Service**.
+3. Set **Root Directory** to `.` (repository root).
+4. Set **Build Command** to `npm install && npm run build`.
+5. Set **Start Command** to `npm start`.
+6. Deploy.
+
+The build creates `frontend/dist`, and `backend/server.js` serves the React application together with the `/api` routes. Alternatively, create the service through the Blueprint using `render.yaml`.
